@@ -2,6 +2,7 @@
 
 # Obsidian → Jekyll compatibility (build-time only; notes stay Obsidian-native):
 # - blank lines around $$ display math
+# - blank line after a list when the next line is a new paragraph (Obsidian-style)
 # - Obsidian callouts >[!info]
 # - protect $...$ / $$...$$ (and fences) so GFM does not turn | in sets into tables
 
@@ -9,10 +10,12 @@ module ObsidianCompat
   module_function
 
   PLACEHOLDER = "XXOBSMATH%dXX".freeze
+  LIST_ITEM_RE = /\A\s*(?:[-*+]|\d+\.)\s+/.freeze
 
   def process(content)
     content = convert_callouts(content)
     content = normalize_display_math(content)
+    content = normalize_list_breaks(content)
     content = protect_math_and_code(content)
     content
   end
@@ -127,6 +130,41 @@ module ObsidianCompat
       end
     end
     collapsed.join("\n")
+  end
+
+  # Obsidian ends a list when the next line is not a list item / indent.
+  # Kramdown/CommonMark treat that line as a lazy continuation of the last
+  # item unless there is a blank line — so "Então ..." sticks to the bullet.
+  def normalize_list_breaks(content)
+    lines = content.split("\n", -1)
+    out = []
+    in_fence = false
+    fence_marker = nil
+
+    lines.each_with_index do |line, i|
+      stripped = line.strip
+
+      if !in_fence && stripped.start_with?("```")
+        in_fence = true
+        fence_marker = stripped[/^`+/]
+      elsif in_fence && fence_marker && stripped.start_with?(fence_marker)
+        in_fence = false
+        fence_marker = nil
+      end
+
+      out << line
+      next if in_fence
+      next unless line.match?(LIST_ITEM_RE)
+
+      nxt = lines[i + 1]
+      next if nxt.nil? || nxt.strip.empty?
+      next if nxt.match?(LIST_ITEM_RE)
+      next if nxt.start_with?(" ", "\t", ">")
+
+      out << ""
+    end
+
+    out.join("\n")
   end
 
   def protect_math_and_code(content)
