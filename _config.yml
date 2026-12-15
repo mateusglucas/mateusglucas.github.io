@@ -26,6 +26,7 @@ description: >- # this means to ignore newlines until "baseurl:"
   Reconstruiu-se-me sem ideal nem esperança,
   e o Dono da Tabacaria sorriu.
   (Álvaro de Campos, Tabacaria)
+lang: pt-BR
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://mateusglucas.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: ""
