@@ -271,3 +271,5 @@ Seja $X\subset \mathbb{N}$ tal que:
 - $1\in X$
 - $n\in X\implies s(n)\in X$
 Suponhamos que $\complement X\neq\emptyset$. Logo, por **P3c**, temos $\complement X-s(\complement X)\neq\emptyset$. Portanto existe $p\in\complement X - s(\complement X)$, i.e., existe $p\in\mathbb{N}$ tal que $p\not\in X$ e $p\not\in s(\complement X)$. Como $p\not\in X$, então $p\neq 1$, logo existe $q\in\mathbb{N}$ tal que $s(q)=p$. Mas $p=s(q)\not\in X\implies q\not\in X\implies q\in\complement X\implies s(q)=p\in s(\complement X)$. Absurdo, logo $\complement X=\emptyset$ e, portanto, $X=\mathbb{N}$. $\blacksquare$ 
+
+Portanto, os três axiomas são formas diferentes de dizer que, partindo de $1$ e seguindo as flechas, chegamos a todos os números naturais. Basta escolher um deles e, junto com **P1** e **P2**, temos finalmente os números naturais que conhecemos, sem nenhum número "estranho" perdido por aí.
