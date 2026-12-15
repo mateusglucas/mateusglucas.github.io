@@ -179,19 +179,15 @@ Vejamos como provar, por exemplo, que não existe um número natural $\alpha$ ta
 
 Com o Princípio da Indução, eliminamos todos os possíveis números naturais "estranhos". Mas há outras formas de fazer isso. Compare os ramos "estranhos" com o ramo gerado por $1$. Percorra os ramos, a partir de qualquer elemento, no sentido contrário das flechas. Você irá notar que, enquanto no ramo gerado por $1$ este processo terá fim, chegando inevitavelmente no número $1$, isto não ocorre nos ramos "estranhos".  Intuitivamente, acabamos de observar que os ramos "estranhos" não possuem um *menor elemento*.
 
-Mas, antes disso, precisamos definir o que é um *menor elemento*. Para nos auxiliar nesta tarefa, vamos primeiramente definir, de forma recursiva, a operação de adição $+:\mathbb{N}\times\mathbb{N}\to\mathbb{N}$:
+Mas, antes disso, precisamos definir o que é um *menor elemento*. Para isso, vamos a algumas definições auxiliares:
 
-- $1+m=s(m)$
-- $s(n)+m=s(n+m)$
+- um conjunto $F\subset\mathbb{N}$ é *fechado* quando $n\in F\implies s(n)\in F$;
+- $m<n$ ($m$ é menor que $n$) quando todo conjunto fechado que contém $s(m)$ também contém $n$;
+- $m\le n$ quando $m<n$ ou $m=n$.
 
->[!info] 
->Com o auxílio do Princípio da Indução, é possível demonstrar que a adição está bem definida para todo natural. Seja $X=\{ n\in\mathbb{N}~|~ n+m\text{ é bem definido para todo } m\in\mathbb{N}  \}$. Note que $1\in X$, pois $1+m=s(m)$ para todo $m\in\mathbb{N}$. Além disso, se $n\in X$, então $n+m$ é bem definido, logo é possível obter $s(n+m)$. Então $s(n)+m$ é bem definido para todo $m\in\mathbb{N}$, pois, pela definição, é igual a $s(n+m)$. Logo $s(n)\in X$.
->
->Demonstramos que $1\in X$ e que, se $n\in X$, então $s(n)\in X$.  Portanto, pelo Princípio da Indução, temos $X=\mathbb{N}$, isto é, $n+m$ é bem definido para todo $m,n\in\mathbb{N}$.
+De maneira informal, estamos exprimindo o fato de que $m<n$ quando é possível chegar a $n$ partindo de $m$ e aplicando $s$ uma ou mais vezes, isto é, que $n$ pertence ao ramo que *sai* de $m$.
 
-Vamos para mais algumas definições auxiliares. Dizemos que $m<n$ ($m$ é menor que $n$) quando existe $p\in\mathbb{N}$ tal que $m+p=n$. Dizemos que $m\le n$ quando $m<n$ ou $m=n$. 
-
-Finalmente, dado um conjunto não vazio $X\subset\mathbb{N}$, dizemos que $m\in X$ é o *menor elemento* de $X$ quando $m\le n$ para todo $n\in X$.
+Finalmente, dado um conjunto não vazio $X\subset\mathbb{N}$, dizemos que $m\in X$ é um *menor elemento* de $X$ quando não existe $n\in X$ tal que $n<m$.
 
 Como já observamos, os ramos "estranhos" são subconjuntos sem menor elemento. Além disso, o ramo gerado por $1$ ou qualquer subconjunto deste ramo possui um menor elemento. Sendo assim, outra forma de eliminar os ramos "estranhos" é por meio do:
 
@@ -218,6 +214,26 @@ $$I_{n}=\{m\in\mathbb{N}~|~m\leq n \}$$
 Isto é, $I_n$ é o conjunto de todos os números naturais até $n$. Por exemplo, $I_5=\{ 1,2,3,4,5 \}$.
 Definamos também o *complementar* de um conjunto $X\subset\mathbb{N}$:
 $$\complement X=\mathbb{N}-X=\{ n\in\mathbb{N}~|~n\not\in X \}$$
+
+Vamos precisar também de três lemas, que dependem apenas de **P1**, **P2** e da definição de $<$.
+
+**Lema 1.** $n<s(n)$ para todo $n\in\mathbb{N}$.
+
+*Demonstração.* Todo conjunto fechado que contém $s(n)$ contém $s(n)$. $\square$
+
+**Lema 2.** Não existe $n\in\mathbb{N}$ tal que $n<1$.
+
+*Demonstração.* Seja $n\in\mathbb{N}$. Por **P1**, $1$ não é sucessor de nenhum número natural, logo $\mathbb{N}-\{1\}$ é fechado e contém $s(n)$. Como ele não contém $1$, então $n\not<1$. $\square$
+
+**Lema 3.** Se $m<s(n)$, então $m\leq n$.
+
+*Demonstração.* Suponhamos que $m\not\leq n$, i.e., $m\neq n$ e $m\not<n$. Então existe um conjunto fechado $F$ tal que $s(m)\in F$ e $n\not\in F$. Seja $G=F-\{s(n)\}$.
+
+- $G$ é fechado: se $q\in G$, então $s(q)\in F$. Além disso, $q\neq n$, pois $n\not\in F$, logo $s(q)\neq s(n)$ por **P2**. Portanto $s(q)\in G$.
+- $s(m)\in G$: como $m\neq n$, então $s(m)\neq s(n)$ por **P2**.
+
+Logo $G$ é um conjunto fechado que contém $s(m)$ e não contém $s(n)$, ou seja, $m\not<s(n)$. $\square$
+
 Vamos às demonstrações.
 
 ```tikz
@@ -239,15 +255,15 @@ Vamos às demonstrações.
 
 **P3a$\implies$P3b:** 
 
-Seja $X\subset\mathbb{N}$ um conjunto sem menor elemento e seja $Y=\{ n\in\mathbb{N}~|~I_n\subset\complement X \}$. Como $X$ não possui menor elemento, então $1\not\in X$. Mas $1\not\in X\implies 1\in\complement X\implies I_1=\{ 1 \}\subset\complement X\implies 1\in Y$.
+Seja $X\subset\mathbb{N}$ um conjunto sem menor elemento e seja $Y=\{ n\in\mathbb{N}~|~I_n\subset\complement X \}$. Como $X$ não possui um menor elemento, $1\not\in X$ (caso contrário, pelo **Lema 2**, $1$ seria um menor elemento). Além disso, como $I_1=\{1\}$ (também pelo **Lema 2**), $1\not\in X\implies 1\in\complement X\implies I_1\subset\complement X\implies 1\in Y$.
 
-Dado um $n\in\mathbb{N}$, suponhamos que $n\in Y$. Então $I_n\subset\complement X$. Além disso, $I_n\subset\complement X\implies s(n)\not\in X$, pois, caso contrário, $s(n)$ seria o menor elemento de $X$. Portanto $I_n\subset\complement X$ e $s(n)\in\complement X$. Logo $I_{s(n)}\subset\complement X$ e, então, $s(n)\in Y$. Sendo assim, $n\in Y\implies s(n)\in Y$.
+Dado um $n\in\mathbb{N}$, suponhamos que $n\in Y$. Então $I_n\subset\complement X$. Além disso, $I_n\subset\complement X\implies s(n)\not\in X$, pois, caso contrário, $s(n)$ seria um menor elemento de $X$, já que, pelo **Lema 3**, todo $m<s(n)$ pertence a $I_n\subset\complement X$. Portanto $I_n\subset\complement X$ e $s(n)\in\complement X$. Como, também pelo **Lema 3**, $I_{s(n)}\subset I_n\cup\{s(n)\}$, segue que $I_{s(n)}\subset\complement X$ e, então, $s(n)\in Y$. Sendo assim, $n\in Y\implies s(n)\in Y$.
 
 Então, por **P3a**, segue que $Y=\mathbb{N}$, logo $I_n\subset\complement X$ para todo $n\in\mathbb{N}$. Em particular, $n\in\complement X$ para todo $n\in\mathbb{N}$, ou seja, $n\not\in X$ para todo $n\in\mathbb{N}$. Logo $X=\emptyset$.
 
 **P3b$\implies$P3c:** 
 
-Seja $X\subset\mathbb{N}$ não vazio e seja $n$ o menor elemento de $X$. Suponhamos que $X-s(X)=\emptyset$. Então todo elemento de $X$ também pertence a $s(X)$. Em particular, $n\in s(X)$, logo existe $m\in X$ tal que $s(m)=n$. Mas isso implica que $m<n$. Absurdo, pois $n$ é o menor elemento de $X$. Portanto $X-s(X)\neq\emptyset$.
+Seja $X\subset\mathbb{N}$ não vazio e seja $n$ um menor elemento de $X$. Suponhamos que $X-s(X)=\emptyset$. Então todo elemento de $X$ também pertence a $s(X)$. Em particular, $n\in s(X)$, logo existe $m\in X$ tal que $s(m)=n$. Mas, pelo **Lema 1**, isso implica que $m<n$. Absurdo, pois $n$ é um menor elemento de $X$. Portanto $X-s(X)\neq\emptyset$.
 
 **P3c$\implies$P3a:** 
 
