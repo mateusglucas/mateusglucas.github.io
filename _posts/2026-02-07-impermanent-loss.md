@@ -8,7 +8,7 @@ A compra e venda de ativos financeiros (moedas, criptomoedas, ações, etc.) ger
 
 Note que tudo ocorre centralizado, na Exchange que gerencia o livro de ordens, e se não houver compradores nem vendedores interessados com ordens em aberto, não é possível realizar transações. A liquidez do mercado, neste caso, depende da existência de ordens em aberto no livro de ordens.
 
-Com o advento das criptomoedas, com foco na descentralização financeira (DeFi), uma nova filosofia surgiu com os *Automatic Market Makers* (AMM), um tipo de Exchange descentralizada (DEX). Ao invés de depender de ordens de compradores e vendedores, AMMs se baseiam em *pools* de liquidez e em um algoritmo claro para realizar as transações de compra e venda.
+Com o advento das criptomoedas, com foco na descentralização financeira (DeFi), uma nova filosofia surgiu com os *Automated Market Makers* (AMM), um tipo de Exchange descentralizada (DEX). Ao invés de depender de ordens de compradores e vendedores, AMMs se baseiam em *pools* de liquidez e em um algoritmo claro para realizar as transações de compra e venda.
 
 Em sua forma mais básica, um *pool* de liquidez armazena um par de criptoativos A e B e permite que sejam realizadas trocas (*swaps*) automaticamente, sem necessidade de um livro de ordens. 
 
@@ -17,7 +17,7 @@ $$
 \begin{gather}
 (n_{A}+\Delta n_{A})\cdot(n_{B}-\Delta n_{B})=n_{A}\cdot n_{B}=90\cdot 100=9000 \\
 100-\Delta n_{B}=\frac{9000}{90+100} \\ \\
-\Delta n_{B}=100-\frac{9000}{190}\approx 52.63
+\Delta n_{B}=100-\frac{9000}{190}\approx 52{,}63
 \end{gather}
 $$
 Em outras palavras, *swaps* são feitos de forma a respeitar a fórmula de produto constante $n_A\times n_B=k$. O *swap* descrito anteriormente é ilustrado na figura abaixo, em que a curva em azul representa os pontos que satisfazem o produto constante. 
@@ -162,7 +162,7 @@ $$Aplicando $(1)$, $(2)$ e $(3)$:
 $$
 \gamma_{AB}=\frac{1}{1+\frac{p_{AB_{0}}}{p_{AB}}}\cdot \sqrt{ \frac{p_{AB_{0}}}{p_{AB}} }=\frac{1}{\sqrt{ \frac{p_{AB}}{p_{AB_{0}}} }+\sqrt{ \frac{p_{AB_{0}}}{p_{AB}} }}=\frac{1}{\sqrt{ \frac{p_{AB}}{p_{AB_{0}}} }+\sqrt{ \frac{p_{BA}}{p_{BA_{0}}} }}
 $$
-Note que $\gamma_{AB}$ é simétrica em relação a A e B, i.e., trocando A por B e vice-e-versa, chega-se à mesma expressão. Logo $\gamma_{AB}$ e $\gamma_{BA}$ são iguais (isso pode ser deduzido também pelo fato de que $m_{A}\cdot p_{A}=m_{B}\cdot p_{B}$, o que é consequência de $(1)$ e $(2)$). Sendo $\gamma=\gamma_{AB}=\gamma_{BA}$ e usando o fato de que $p_{AB}=\frac{1}{p_{BA}}$:
+Note que $\gamma_{AB}$ é simétrica em relação a A e B, i.e., trocando A por B e vice-versa, chega-se à mesma expressão. Logo $\gamma_{AB}$ e $\gamma_{BA}$ são iguais (isso pode ser deduzido também pelo fato de que $m_{A}\cdot p_{A}=m_{B}\cdot p_{B}$, o que é consequência de $(1)$ e $(2)$). Sendo $\gamma=\gamma_{AB}=\gamma_{BA}$ e usando o fato de que $p_{AB}=\frac{1}{p_{BA}}$:
 $$
 \frac{M_{LP}}{M_{BH}}=\gamma_{AB}+\gamma_{BA}=2\cdot\gamma=\frac{2}{\sqrt{ \frac{p_{AB}}{p_{AB_{0}}} }+\sqrt{ \frac{p_{AB_{0}}}{p_{AB}} }}
 $$
