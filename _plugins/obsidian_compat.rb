@@ -211,8 +211,10 @@ Jekyll::Hooks.register [:documents, :pages], :pre_render do |item|
   item.content = ObsidianCompat.process(item.content)
 end
 
-Jekyll::Hooks.register [:documents, :pages], :post_render do |item|
-  next unless item.respond_to?(:output) && item.output
+# Restore before the layout is applied, so that feed.xml (which uses the
+# post content, not the final page) also gets the math back.
+Jekyll::Hooks.register [:documents, :pages], :post_convert do |item|
+  next unless item.respond_to?(:content) && item.content
 
-  item.output = ObsidianCompat.restore(item.output)
+  item.content = ObsidianCompat.restore(item.content)
 end
