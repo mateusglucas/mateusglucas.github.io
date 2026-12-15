@@ -105,10 +105,16 @@ Sendo assim, a constante $k$ do *pool* e o quadrado da quantidade total $n_{LT}$
 
 Ao fornecer liquidez ao *pool*, o usuário recebe uma parcela das taxas de transação cobradas nos *swaps*, de acordo com o tamanho da sua participação no *pool*. Então, em um primeiro momento, fornecer liquidez ao *pool* parece muito mais vantajoso do que realizar *buy-and-hold* nos tokens A e B. Entretanto, a variação relativa de preço entre os tokens A e B causa uma **perda impermanente** (*impermanent loss*) em relação ao *buy-and-hold*, consolidada caso o usuário retire liquidez do *pool*. Vejamos como isso ocorre.
 
-Primeiramente, note que em um mercado eficiente, o *pool* sempre armazena exatamente metade de seu valor em cada um dos *tokens*. Caso exista um desequilíbrio, a arbitragem fará com que o equilíbrio se restabeleça. Portanto, sendo $p_A$ e $p_B$ os preços dos *tokens* A e B em relação a alguma moeda fiduciária de referência, temos:
+Suponha que os *tokens* A e B custem 1 dólar cada e que o usuário deposite 10 *tokens* de cada no *pool*. Se o preço de A dobra, A fica barato no *pool* em relação ao mercado, e a arbitragem retira *tokens* A e deposita *tokens* B até que os preços voltem a se igualar. A parcela do usuário passa a ser de aproximadamente 7,07 *tokens* A e 14,14 *tokens* B, que valem 28,28 dólares. Se ele tivesse apenas guardado os *tokens*, teria 30 dólares. A diferença, de aproximadamente 5,7%, é a perda impermanente: o *pool* vendeu justamente o *token* que se valorizou.
+
+Vamos agora deduzir a expressão geral dessa perda. Nos cálculos a seguir, vamos desconsiderar as taxas recebidas pelo usuário.
+
+Primeiramente, note que, pela fórmula de produto constante, o preço *marginal* do *token* A no *pool*, isto é, o preço para trocar uma quantidade infinitesimal dele, é de $\frac{n_{B}}{n_{A}}$ *tokens* B. Caso este preço seja diferente do preço de mercado, a arbitragem fará com que os dois se igualem. Portanto, sendo $p_A$ e $p_B$ os preços dos *tokens* A e B em relação a alguma moeda fiduciária de referência, temos:
 $$
 n_{A}\cdot p_{A}=n_{B}\cdot p_{B}\tag{2}\implies \frac{p_{A}}{p_{B}}=\frac{n_{B}}{n_{A}}
 $$
+Isto é, em um mercado eficiente, o *pool* sempre armazena exatamente metade de seu valor em cada um dos *tokens*.
+
 Com base em $(2)$, definamos:
 $$
 \begin{align}
@@ -203,3 +209,5 @@ Traçando o gráfico da perda impermanente com o eixo $x$ em escala logarítmica
 	\end{tikzpicture}
 \end{document}
 ```
+
+Note que $L=0$ quando $\alpha=1$, isto é, se os preços voltam à proporção inicial, a perda desaparece. Daí o nome *impermanente*. Em todos os outros casos, $L$ é negativo: a perda é de aproximadamente 5,7% quando o preço relativo dobra (ou cai pela metade) e de 20% quando quadruplica (ou cai a um quarto). Fornecer liquidez, portanto, só é mais vantajoso do que o *buy-and-hold* se as taxas recebidas superarem essa perda.
